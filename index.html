@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kethan Gurindapalli · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:#0b0b0e;color:#f0f0f0;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:#6366f1;color:#fff}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#0b0b0e}
+::-webkit-scrollbar-thumb{background:#6366f1;border-radius:10px}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 0;
+  background:rgba(11,11,14,0.8);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.25rem;background:linear-gradient(135deg,#6366f1,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:0.8125rem;font-weight:500;color:rgba(255,255,255,0.35);transition:0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:#6366f1;transition:0.3s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.tbtn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.875rem;transition:0.3s}
+.tbtn:hover{background:rgba(255,255,255,0.08)}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:70px;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hero-left .tag{display:inline-flex;align-items:center;gap:8px;padding:5px 16px 5px 10px;border-radius:100px;background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.1);font-size:0.75rem;font-weight:500;color:#818cf8;margin-bottom:24px}
+.hero-left .tag span{width:6px;height:6px;background:#6366f1;border-radius:50%}
+.hero-left h1{font-size:clamp(2.8rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:8px}
+.hero-left h1 em{font-style:normal;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-left .sub{font-size:1.05rem;color:rgba(255,255,255,0.3);margin-bottom:8px}
+.hero-left .sub strong{color:#818cf8;font-weight:600}
+.hero-left p{font-size:0.95rem;line-height:1.8;color:rgba(255,255,255,0.3);max-width:440px;margin:16px 0 32px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative}
+.hero-right .frame{position:relative;width:100%;max-width:420px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#1e1b4b,#0f172a);border:1px solid rgba(255,255,255,0.06);box-shadow:0 40px 100px rgba(99,102,241,0.08);transition:0.5s}
+.hero-right .frame:hover{transform:scale(1.01);box-shadow:0 50px 120px rgba(99,102,241,0.12)}
+.hero-right .frame img{width:100%;height:auto;display:block}
+.hero-right .frame .glow-edge{position:absolute;inset:0;border-radius:20px;padding:1.5px;background:linear-gradient(135deg,rgba(99,102,241,0.25),transparent 50%,rgba(236,72,153,0.15));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero-right .deco{position:absolute;width:140px;height:140px;border-radius:24px;background:linear-gradient(135deg,rgba(99,102,241,0.06),transparent);border:1px solid rgba(99,102,241,0.06);z-index:-1}
+.hero-right .deco:nth-child(1){top:-24px;right:-16px;transform:rotate(12deg);animation:decoF 7s ease-in-out infinite}
+.hero-right .deco:nth-child(2){bottom:-28px;left:-20px;width:100px;height:100px;border-radius:18px;animation:decoF 9s ease-in-out infinite reverse}
+@keyframes decoF{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-18px) rotate(20deg)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:48px;text-align:center}.hero-left p{margin:16px auto 32px}.hero-actions{justify-content:center}.hero-right .frame{max-width:320px}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:60px;font-family:'Inter',sans-serif;font-weight:600;font-size:0.875rem;border:none;cursor:pointer;transition:all 0.4s cubic-bezier(0.22,1,0.36,1)}
+.btn-p{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;box-shadow:0 4px 20px rgba(99,102,241,0.2)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(99,102,241,0.3)}
+.btn-s{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.08)}
+.btn-s:hover{background:rgba(255,255,255,0.08);color:#fff;transform:translateY(-3px)}
+.btn-sm{padding:8px 18px;font-size:0.75rem}
+
+.sec{padding:110px 0;position:relative;z-index:1}
+.sh{text-align:center;margin-bottom:56px}
+.sh .sn{font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#818cf8;margin-bottom:10px;display:block}
+.sh h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-bottom:12px}
+.sh h2 .hl{background:linear-gradient(135deg,#6366f1,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sh p{color:rgba(255,255,255,0.3);font-size:0.95rem;line-height:1.7;max-width:440px;margin:0 auto}
+
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.ac{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:28px;transition:0.4s}
+.ac:hover{border-color:rgba(99,102,241,0.12);transform:translateY(-4px)}
+.ac .lbl{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#818cf8;margin-bottom:8px}
+.ac h3{font-size:1.25rem;font-weight:800}
+.ac .meta{color:rgba(255,255,255,0.35);font-size:0.9375rem;margin-top:4px}
+.ac .yr{color:#818cf8;font-size:0.8125rem;font-weight:600;margin-top:4px}
+.ab-bio{color:rgba(255,255,255,0.35);font-size:0.95rem;line-height:1.8;margin-top:20px}
+.tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tr{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);transition:0.3s}
+.tr:hover{background:rgba(99,102,241,0.04);border-color:rgba(99,102,241,0.1);transform:translateY(-2px)}
+.tr .ti{width:34px;height:34px;border-radius:10px;background:rgba(99,102,241,0.06);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.tr .tt{font-weight:600;font-size:0.875rem}
+@media(max-width:768px){.ab-grid{grid-template-columns:1fr;gap:24px}.tr-grid{grid-template-columns:1fr}}
+
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:26px;transition:0.4s}
+.sk:hover{border-color:rgba(99,102,241,0.1);transform:translateY(-4px)}
+.sk .hd{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.sk .hd .ic{width:38px;height:38px;border-radius:10px;background:rgba(99,102,241,0.06);display:flex;align-items:center;justify-content:center;font-size:1.125rem}
+.sk .hd h3{font-weight:700;font-size:1rem}
+.sk .ls{display:flex;flex-direction:column;gap:10px}
+.sk .ls .it{display:flex;flex-direction:column;gap:4px}
+.sk .ls .it .nm{font-size:0.8125rem;font-weight:500;opacity:0.6}
+.sk .ls .it .bar{height:4px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.sk .ls .it .bar .fl{height:100%;border-radius:4px;background:linear-gradient(90deg,#6366f1,#a855f7);width:0;transition:width 1s cubic-bezier(0.22,1,0.36,1)}
+.sk:hover .fl{width:var(--w)}
+@media(max-width:900px){.sk-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sk-grid{grid-template-columns:1fr}}
+
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:28px 24px;transition:0.5s;position:relative;overflow:hidden}
+.sv::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#6366f1,#a855f7);transform:scaleX(0);transition:transform 0.5s}
+.sv:hover::before{transform:scaleX(1)}
+.sv:hover{border-color:rgba(99,102,241,0.1);transform:translateY(-6px)}
+.sv .ic{width:44px;height:44px;border-radius:14px;background:rgba(99,102,241,0.06);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:18px;transition:0.3s}
+.sv:hover .ic{background:rgba(99,102,241,0.12);transform:scale(1.05)}
+.sv h3{font-weight:700;font-size:1.05rem;margin-bottom:8px}
+.sv p{color:rgba(255,255,255,0.3);font-size:0.85rem;line-height:1.7}
+@media(max-width:900px){.sv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sv-grid{grid-template-columns:1fr}}
+
+.pj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pj{border-radius:20px;overflow:hidden;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);transition:0.5s}
+.pj:hover{border-color:rgba(99,102,241,0.1);transform:translateY(-6px)}
+.pj.feat{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.pj .th{height:180px;background:linear-gradient(135deg,rgba(99,102,241,0.03),rgba(168,85,247,0.03));display:flex;align-items:center;justify-content:center;position:relative}
+.pj.feat .th{height:100%;min-height:220px}
+.pj .th .icn{font-size:2.25rem;opacity:0.2;transition:0.4s}
+.pj:hover .th .icn{opacity:0.4;transform:scale(1.1)}
+.pj .th .pill{position:absolute;top:14px;left:14px;padding:4px 12px;border-radius:100px;background:rgba(99,102,241,0.1);backdrop-filter:blur(8px);font-size:0.6875rem;font-weight:600;color:#818cf8}
+.pj .bd{padding:22px}
+.pj .bd h3{font-weight:800;font-size:1.05rem;margin-bottom:6px}
+.pj .bd p{color:rgba(255,255,255,0.3);font-size:0.85rem;line-height:1.7;margin-bottom:12px}
+.pj .bd .tgs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pj .bd .tgs span{padding:3px 10px;border-radius:100px;font-size:0.6875rem;font-weight:500;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.35)}
+.pj .bd .ac{display:flex;gap:8px}
+@media(max-width:768px){.pj-grid{grid-template-columns:1fr}.pj.feat{grid-template-columns:1fr}.pj.feat .th{min-height:160px}}
+
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ach{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:28px 24px;transition:0.4s}
+.ach:hover{border-color:rgba(99,102,241,0.1);transform:translateY(-4px)}
+.ach .icn{font-size:1.75rem;margin-bottom:14px}
+.ach h3{font-weight:700;font-size:1rem;margin-bottom:8px}
+.ach p{color:rgba(255,255,255,0.3);font-size:0.85rem;line-height:1.7}
+@media(max-width:768px){.ach-grid{grid-template-columns:1fr}}
+
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.ct-info h3{font-weight:800;font-size:1.4rem;margin-bottom:14px}
+.ct-info p{color:rgba(255,255,255,0.3);font-size:0.95rem;line-height:1.8;margin-bottom:24px}
+.ct-email{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:60px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);font-weight:500;font-size:0.9375rem;transition:0.3s;margin-bottom:20px}
+.ct-email:hover{border-color:rgba(99,102,241,0.2);background:rgba(99,102,241,0.03);transform:translateY(-2px)}
+.ct-soc{display:flex;gap:10px}
+.ct-soc a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:1.05rem;transition:0.3s;color:rgba(255,255,255,0.3)}
+.ct-soc a:hover{background:#6366f1;border-color:#6366f1;color:#fff;transform:translateY(-3px)}
+.ct-f{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:28px;transition:0.3s}
+.ct-f:hover{border-color:rgba(99,102,241,0.08)}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:0.8125rem;font-weight:600;margin-bottom:6px;color:rgba(255,255,255,0.4)}
+.fg input,.fg textarea{width:100%;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);font-family:'Inter',sans-serif;font-size:0.9375rem;color:#fff;background:rgba(255,255,255,0.02);transition:0.3s;outline:none}
+.fg input:focus,.fg textarea:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,0.08)}
+.fg textarea{min-height:110px;resize:vertical}
+.fsucc{display:none;text-align:center;padding:28px}
+.fsucc.show{display:block}
+.fsucc .ck{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#a855f7);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.375rem;animation:pop 0.4s}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+.fsucc h4{font-weight:800;margin-bottom:4px}
+.fsucc p{color:rgba(255,255,255,0.3);font-size:0.875rem}
+@media(max-width:768px){.ct-grid{grid-template-columns:1fr;gap:28px}}
+
+footer{padding:36px 0;border-top:1px solid rgba(255,255,255,0.04);text-align:center;position:relative;z-index:1}
+footer p{font-size:0.8rem;color:rgba(255,255,255,0.15)}
+
+.rv{opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.22,1,0.36,1)}
+.rv.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+
+.loader{position:fixed;inset:0;z-index:9999;background:#0b0b0e;display:flex;align-items:center;justify-content:center;transition:opacity 0.5s,visibility 0.5s}
+.loader.hidden{opacity:0;visibility:hidden}
+.ld{display:flex;gap:5px}
+.ld div{width:4px;height:24px;background:linear-gradient(180deg,#6366f1,#a855f7);border-radius:4px;animation:ld 0.8s ease-in-out infinite}
+.ld div:nth-child(2){animation-delay:0.1s}.ld div:nth-child(3){animation-delay:0.2s}.ld div:nth-child(4){animation-delay:0.3s}.ld div:nth-child(5){animation-delay:0.4s}
+@keyframes ld{0%,100%{transform:scaleY(0.3);opacity:0.3}50%{transform:scaleY(1);opacity:1}}
+
+[data-theme="light"] body{background:#f8f8fc;color:#1a1a2e}
+[data-theme="light"] nav{background:rgba(248,248,252,0.85);border-color:rgba(0,0,0,0.04)}
+[data-theme="light"] .nav-links a{color:rgba(0,0,0,0.3)}
+[data-theme="light"] .nav-links a:hover,[data-theme="light"] .nav-links a.active{color:#1a1a2e}
+[data-theme="light"] .tbtn{background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.06)}
+[data-theme="light"] .hero-left .sub{color:rgba(0,0,0,0.25)}
+[data-theme="light"] .hero-left p,[data-theme="light"] .sh p,[data-theme="light"] .ab-bio,[data-theme="light"] .ac .meta,[data-theme="light"] .sv p,[data-theme="light"] .pj .bd p,[data-theme="light"] .ach p,[data-theme="light"] .ct-info p,[data-theme="light"] .pj .bd .tgs span,[data-theme="light"] footer p{color:rgba(0,0,0,0.3)}
+[data-theme="light"] .hero-left .tag{background:rgba(99,102,241,0.04);border-color:rgba(99,102,241,0.1)}
+[data-theme="light"] .btn-s{background:rgba(0,0,0,0.03);color:rgba(0,0,0,0.5);border-color:rgba(0,0,0,0.08)}
+[data-theme="light"] .btn-s:hover{background:rgba(0,0,0,0.06);color:#1a1a2e}
+[data-theme="light"] .ac,[data-theme="light"] .sk,[data-theme="light"] .sv,[data-theme="light"] .pj,[data-theme="light"] .ach,[data-theme="light"] .ct-f,[data-theme="light"] .ct-email,[data-theme="light"] .tr{background:#fff;border-color:rgba(0,0,0,0.06)}
+[data-theme="light"] .ct-soc a{background:rgba(0,0,0,0.02);border-color:rgba(0,0,0,0.06);color:rgba(0,0,0,0.3)}
+[data-theme="light"] .ct-soc a:hover{color:#fff}
+[data-theme="light"] .fg label{color:rgba(0,0,0,0.4)}
+[data-theme="light"] .fg input,[data-theme="light"] .fg textarea{background:rgba(0,0,0,0.02);color:#1a1a2e;border-color:rgba(0,0,0,0.08)}
+[data-theme="light"] .fg input:focus,[data-theme="light"] .fg textarea:focus{background:#fff;border-color:#6366f1}
+[data-theme="light"] .sk .ls .it .bar{background:rgba(0,0,0,0.06)}
+[data-theme="light"] .hero-right .frame{background:#f0f0f5}
+[data-theme="light"] .hero-right .deco{background:linear-gradient(135deg,rgba(99,102,241,0.04),transparent);border-color:rgba(99,102,241,0.04)}
+[data-theme="light"] .sh .sn{color:#6366f1}
+[data-theme="light"] .ac .lbl{color:#6366f1}
+[data-theme="light"] .ac .yr{color:#6366f1}
+[data-theme="light"] .pj .th .pill{color:#6366f1}
+[data-theme="light"] .tr .ti{background:rgba(99,102,241,0.04)}
+[data-theme="light"] .pj .th{background:linear-gradient(135deg,rgba(99,102,241,0.02),rgba(168,85,247,0.02))}
+[data-theme="light"] .pj .bd .tgs span{background:rgba(0,0,0,0.02);border-color:rgba(0,0,0,0.06)}
+[data-theme="light"] .loader{background:#f8f8fc}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader"><div class="ld"><div></div><div></div><div></div><div></div><div></div></div></div>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">KG</div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+      <button class="tbtn" id="themeBtn">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <div class="tag"><span></span>Open to opportunities</div>
+      <h1>Kethan<br><em>Gurindapalli</em></h1>
+      <div class="sub">B.Tech Student · <strong id="rt">Frontend Developer</strong></div>
+      <p>I'm a passionate B.Tech student focused on building modern web applications, exploring AI technologies, and creating intuitive digital experiences.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-p">View Projects →</a>
+        <a href="#contact" class="btn btn-s">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="deco"></div>
+      <div class="deco"></div>
+      <div class="frame">
+        <img src="profile.png" alt="Kethan">
+        <div class="glow-edge"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="container sh"><span class="sn rv">About</span><h2 class="rv d1">Passionate <span class="hl">Builder</span> &amp; Learner</h2><p class="rv d2">Dedicated to crafting meaningful digital experiences through code, design, and AI.</p></div>
+  <div class="container ab-grid">
+    <div>
+      <div class="ac rv"><div class="lbl">Education</div><h3>B.Tech</h3><p class="meta">Vardhaman College of Engineering</p><p class="yr">Graduating · 2028</p></div>
+      <p class="ab-bio rv d1">I'm a passionate and motivated student with a strong interest in technology and software development. I enjoy learning new programming languages, building innovative projects, and continuously improving my skills. My goal is to create meaningful digital solutions while growing as a professional.</p>
+    </div>
+    <div class="tr-grid">
+      <div class="tr rv d1"><span class="ti">🤖</span><span class="tt">Passion for AI</span></div>
+      <div class="tr rv d2"><span class="ti">🎨</span><span class="tt">Love for clean UI</span></div>
+      <div class="tr rv d3"><span class="ti">📚</span><span class="tt">Continuous learner</span></div>
+      <div class="tr rv d4"><span class="ti">💡</span><span class="tt">Solving real problems</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="container sh"><span class="sn rv">Skills</span><h2 class="rv d1">Technical &amp; Creative <span class="hl">Toolkit</span></h2><p class="rv d2">A blend of frontend, AI expertise, and design thinking.</p></div>
+  <div class="container sk-grid">
+    <div class="sk rv"><div class="hd"><div class="ic">💻</div><h3>Technical</h3></div><div class="ls"><div class="it"><span class="nm">HTML</span><div class="bar"><div class="fl" style="--w:85%"></div></div></div><div class="it"><span class="nm">CSS</span><div class="bar"><div class="fl" style="--w:80%"></div></div></div><div class="it"><span class="nm">Git</span><div class="bar"><div class="fl" style="--w:70%"></div></div></div><div class="it"><span class="nm">GitHub</span><div class="bar"><div class="fl" style="--w:75%"></div></div></div></div></div>
+    <div class="sk rv d1"><div class="hd"><div class="ic">🧠</div><h3>AI &amp; Emerging</h3></div><div class="ls"><div class="it"><span class="nm">Prompt Engineering</span><div class="bar"><div class="fl" style="--w:90%"></div></div></div><div class="it"><span class="nm">AI Tool Integration</span><div class="bar"><div class="fl" style="--w:75%"></div></div></div><div class="it"><span class="nm">AI Workflow</span><div class="bar"><div class="fl" style="--w:70%"></div></div></div></div></div>
+    <div class="sk rv d2"><div class="hd"><div class="ic">✨</div><h3>Design</h3></div><div class="ls"><div class="it"><span class="nm">UI Designing</span><div class="bar"><div class="fl" style="--w:75%"></div></div></div><div class="it"><span class="nm">Interface Design</span><div class="bar"><div class="fl" style="--w:70%"></div></div></div><div class="it"><span class="nm">Visual Creativity</span><div class="bar"><div class="fl" style="--w:85%"></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="container sh"><span class="sn rv">Services</span><h2 class="rv d1">What I <span class="hl">Bring</span></h2><p class="rv d2">From concept to deployment — polished, modern solutions.</p></div>
+  <div class="container sv-grid">
+    <div class="sv rv"><div class="ic">🌐</div><h3>Frontend Web Development</h3><p>Responsive, modern websites built with clean HTML and CSS — focused on performance, accessibility, and great design.</p></div>
+    <div class="sv rv d1"><div class="ic">🤖</div><h3>AI &amp; Prompt Engineering</h3><p>Creating effective prompts and AI-assisted workflows for productivity, automation, and intelligent content generation.</p></div>
+    <div class="sv rv d2"><div class="ic">🎨</div><h3>UI &amp; Visual Design</h3><p>Designing clean, user-friendly, and visually appealing interfaces with a strong focus on modern design principles.</p></div>
+    <div class="sv rv d3"><div class="ic">⚡</div><h3>Prototype &amp; MVP Development</h3><p>Building early-stage web application prototypes and alpha versions to validate ideas quickly and efficiently.</p></div>
+    <div class="sv rv d4"><div class="ic">🔗</div><h3>Git &amp; GitHub Collaboration</h3><p>Version control, project organization, and collaborative development workflows for team-based projects.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="container sh"><span class="sn rv">Projects</span><h2 class="rv d1">Recent <span class="hl">Work</span></h2><p class="rv d2">Projects showcasing my skills in development, AI, and design.</p></div>
+  <div class="container pj-grid">
+    <div class="pj feat rv">
+      <div class="th"><span class="icn">🏆</span><span class="pill">Featured · Patent</span></div>
+      <div class="bd"><h3>Patented College Project</h3><p>An innovative college project that resulted in a patent, highlighting creativity and technical innovation.</p><div class="tgs"><span>Innovation</span><span>Patent</span></div><div class="ac"><a href="https://github.com/kethangurindapalli" target="_blank" class="btn btn-p btn-sm">View on GitHub →</a></div></div>
+    </div>
+    <div class="pj rv"><div class="th"><span class="icn">🛒</span></div><div class="bd"><h3>Shopping Assist</h3><p>A smart shopping assistant app focused on improving the shopping experience through intuitive features.</p><div class="tgs"><span>Web App</span><span>UX</span></div><div class="ac"><a href="https://github.com/kethangurindapalli" target="_blank" class="btn btn-s btn-sm">GitHub →</a></div></div></div>
+    <div class="pj rv d1"><div class="th"><span class="icn">📚</span></div><div class="bd"><h3>Hybrid Course (Alpha)</h3><p>An early-stage educational platform prototype designed to support hybrid learning.</p><div class="tgs"><span>EdTech</span><span>Prototype</span></div><div class="ac"><a href="https://github.com/kethangurindapalli" target="_blank" class="btn btn-s btn-sm">GitHub →</a></div></div></div>
+    <div class="pj rv d2"><div class="th"><span class="icn">🚌</span></div><div class="bd"><h3>College Bus Tracker</h3><p>A web app that enables students to monitor and track college buses in real time.</p><div class="tgs"><span>Real-time</span><span>Web App</span></div><div class="ac"><a href="https://github.com/kethangurindapalli" target="_blank" class="btn btn-s btn-sm">GitHub →</a></div></div></div>
+    <div class="pj rv d3"><div class="th"><span class="icn">😷</span></div><div class="bd"><h3>Face Mask Detection</h3><p>AI-powered computer vision project using deep learning. Detects face masks in real-time via webcam.</p><div class="tgs"><span>Python</span><span>TensorFlow</span><span>OpenCV</span></div><div class="ac"><a href="https://github.com/kethangurindapalli" target="_blank" class="btn btn-s btn-sm">GitHub →</a></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="achievements">
+  <div class="container sh"><span class="sn rv">Achievements</span><h2 class="rv d1">Milestones &amp; <span class="hl">Recognition</span></h2><p class="rv d2">Key accomplishments reflecting dedication and growth.</p></div>
+  <div class="container ach-grid">
+    <div class="ach rv"><div class="icn">📜</div><h3>Patent for a College Project</h3><p>Received a patent for an innovative college project, demonstrating creative problem-solving and technical excellence.</p></div>
+    <div class="ach rv d1"><div class="icn">✅</div><h3>Multiple Academic &amp; AI Projects</h3><p>Successfully completed diverse academic and AI-focused projects, showcasing versatility across multiple domains.</p></div>
+    <div class="ach rv d2"><div class="icn">📖</div><h3>Continuous Learning in AI &amp; Web</h3><p>Actively exploring AI technologies, prompt engineering, and modern web development to stay at the cutting edge.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="container sh"><span class="sn rv">Contact</span><h2 class="rv d1">Let's <span class="hl">Connect</span></h2><p class="rv d2">Have a project in mind or just want to say hi? I'd love to hear from you.</p></div>
+  <div class="container ct-grid">
+    <div class="ct-info rv">
+      <h3>Get in Touch</h3>
+      <p>Whether you have a project idea, collaboration opportunity, or just want to chat about tech — feel free to reach out.</p>
+      <a href="mailto:kethangurindapalli@gmail.com" class="ct-email">✉ kethangurindapalli@gmail.com</a>
+      <div class="ct-soc">
+        <a href="https://github.com/kethangurindapalli" target="_blank" title="GitHub">⌂</a>
+        <a href="https://linkedin.com/in/kethangurindapalli" target="_blank" title="LinkedIn">🔗</a>
+      </div>
+    </div>
+    <div class="rv d1">
+      <form class="ct-f" id="contactForm">
+        <div class="fsucc" id="formSuccess"><div class="ck">✓</div><h4>Message Sent!</h4><p>Thanks — I'll get back to you soon.</p></div>
+        <div id="formFields">
+          <div class="fg"><label for="name">Name</label><input type="text" id="name" placeholder="Your name" required></div>
+          <div class="fg"><label for="email">Email</label><input type="email" id="email" placeholder="your@email.com" required></div>
+          <div class="fg"><label for="message">Message</label><textarea id="message" placeholder="Tell me about your project..." required></textarea></div>
+          <button type="submit" class="btn btn-p" style="width:100%;padding:14px;">Send Message →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><p>&copy; 2026 Kethan Gurindapalli · Crafted with passion</p></div></footer>
+
+<script>
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hidden'),600));
+const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-links a:not(.tbtn)');
+window.addEventListener('scroll',()=>{let c='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});nls.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+c))});
+const roles=['Frontend Developer','AI Enthusiast','Prompt Engineer','UI Designer'];let ri=0;
+const rt=document.getElementById('rt');rt.style.transition='opacity 0.3s,transform 0.3s';
+setInterval(()=>{ri=(ri+1)%roles.length;rt.style.opacity='0';rt.style.transform='translateY(6px)';setTimeout(()=>{rt.textContent=roles[ri];rt.style.opacity='1';rt.style.transform='translateY(0)'},200)},3000);
+const revO=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>revO.observe(el));
+// Skill bars on hover trigger
+const skO=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.2});
+document.querySelectorAll('.sk').forEach(el=>skO.observe(el));
+const tb=document.getElementById('themeBtn');let dk=true;
+tb.addEventListener('click',()=>{dk=!dk;document.body.setAttribute('data-theme',dk?'':'light');tb.textContent=dk?'☀️':'🌙'});
+document.getElementById('contactForm')?.addEventListener('submit',function(e){e.preventDefault();document.getElementById('formFields').style.display='none';document.getElementById('formSuccess').classList.add('show')});
+</script>
+</body>
+</html>
